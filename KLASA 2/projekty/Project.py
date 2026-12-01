@@ -1,48 +1,58 @@
+
 import random
 
-letters = ['2', '3', '4', '5', '6', '7', '8', '9', 'J', 'Q', 'K', 'A']
-symbols = ["♥", "♦", "♠", "♣"]
+class Game:
+    def __init__(self):
+        self.letters = [
+            '2', '3', '4', '5', '6', '7',
+            '8', '9', '10', 'J', 'Q', 'K', 'A'
+        ]
+        self.symbols = ["♥", "♦", "♠", "♣"]
+        self.cards = [
+            letter + symbol
+            for symbol in self.symbols
+            for letter in self.letters
+        ]
+        random.shuffle(self.cards)
+        self.players = [[], [], [], []]
+        self.table = []
+        self.pot = 0
+    def DealCards(self):
+        for t in range(2):
+            for player in self.players:
+                player.append(self.cards.pop())
+    def DealCommunityCards(self, amount):
+        for e in range(amount):
+            self.table.append(self.cards.pop())
+    def ShowTable(self):
+        print("STÓŁ:", self.table)
 
-cards = [letter + symbol for symbol in symbols for letter in letters]
-random.shuffle(cards)
+class Player:
+    def __init__(self, name, chips):
+        self.name = name
+        self.chips = chips
+        self.cards = []
+        self.folded = False
+    def fold(self):
+        self.folded = True
+    def IsActive(self):
+        return not self.folded
+# Pre-round
+poker = Game()
+poker.deal_cards()
 
-player1 = []
-player2 = []
-player3 = []
-player4 = []
-table = []
-
-# Rozdanie kart graczom
-for x in range(2):
-    player1.append(cards.pop())
-    player2.append(cards.pop())
-    player3.append(cards.pop())
-    player4.append(cards.pop())
-
-# Karty na stół
-def deal_community_cards(table, cards, amount):
-    for i in range(amount):
-        table.append(cards.pop())
-
-# Opcje ruchu
-def check:
-def call:
-def bet:
-def fold:
 # FLOP
-deal_community_cards(table, cards, 3)
-print(f'FLOP: {table}')
+poker.deal_community_cards(3)
+poker.show_table()
 
-#Pierwsze decyzje
+# Round 1
+# TURN
+poker.deal_community_cards(1)
+poker.show_table()
 
-#TURN
-deal_community_cards(table, cards, 1)
-print(f'TURN: {table}')
+# Round 2
+# RIVER
+poker.deal_community_cards(1)
+poker.show_table()
 
-#drugie decyzje
-
-#RIVER
-deal_community_cards(table, cards, 1)
-print(f'RIVER: {table}')
-
-#ostatnie decyzje
+# Round 3
