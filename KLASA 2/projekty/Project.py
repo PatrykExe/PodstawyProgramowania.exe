@@ -26,17 +26,27 @@ class Game:
             self.table.append(self.cards.pop())
     def ShowTable(self):
         print("STÓŁ:", self.table)
+    def PlaceBet(self, player, amount):
+        if player.Bet(amount):
+            self.pot += amount
+            return True
+        return False
 
 class Player:
     def __init__(self, name, chips):
         self.name = name
-        self.chips = chips
+        self.chips = 200
         self.cards = []
         self.folded = False
     def fold(self):
         self.folded = True
     def IsActive(self):
         return not self.folded
+    def Bet(self, amount):
+        if amount <= 0 or amount > self.chips:
+            return False
+        self.chips -= amount
+        return True
 # Pre-round
 poker = Game()
 poker.deal_cards()
