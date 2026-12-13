@@ -1,3 +1,4 @@
+from czlowiek import Czlowiek
 class CzlowiekRozumny:
     l_ludzi = 0
     def __init__(self, plec, imie, nazwisko, wiek):
@@ -43,3 +44,33 @@ w1 = wektor(2, 4, 7)
 w2 = wektor(-3, 9, 1)
 w3 = w1 + w2
 print(w3)
+
+#-------------------------------------------------
+class Nauczyciel(Czlowiek):
+    def __init__(self, imie, nazwisko, wiek, stopien_awansu, staz_pracy, egzaminator_cke, przedmioty):
+        super().__init__(imie, nazwisko, wiek)
+        self.stopien_awansu = stopien_awansu
+        self.staz_pracy = staz_pracy
+        self.egzaminator_cke = egzaminator_cke
+        self.przedmioty = przedmioty
+    def przedmioty(self):
+        super().przedstaw_sie()
+        print(f'awans: {self.stopien_awansu}, staz: {self.staz_pracy}, cke: {self.egzaminator_cke}, przedmioty: {self.przedmioty()}')
+    def __eq__(self, other):
+        if vars(self) == vars(other):
+            return True
+        else:
+            return False
+n1 = Nauczyciel('Włodzimierz', "Sikorski", 41, 'mianowany', 10, False, ['J. Niemiecki', 'J. Francuski', 'J. Łaciński'])
+n1.przedstaw_sie()
+n1.starzej_sie(11)
+n1.przedstaw_sie()
+
+n2 = Nauczyciel('Aleksander', "Dostojewski", 41, 'niemianowany', 3, False, ['J. Niemiecki', 'J. Francuski', 'J. Łaciński'])
+n3 = Nauczyciel('Aleksander', "Dostojewski", 41, 'niemianowany', 3, False, ['J. Niemiecki', 'J. Francuski', 'J. Łaciński'])
+
+# Identyczme
+print(n2 is n3)
+
+# Czy są równe
+print(n2 == n3)
