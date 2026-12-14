@@ -45,7 +45,7 @@ w2 = wektor(-3, 9, 1)
 w3 = w1 + w2
 print(w3)
 
-#-------------------------------------------------
+#-------------------------------------------------gi
 class Nauczyciel(Czlowiek):
     def __init__(self, imie, nazwisko, wiek, stopien_awansu, staz_pracy, egzaminator_cke, przedmioty):
         super().__init__(imie, nazwisko, wiek)
